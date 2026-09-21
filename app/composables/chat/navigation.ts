@@ -5,8 +5,13 @@ import { resetStreamLog } from "~/composables/chat/stream-log";
 import { truncateThreadTitle } from "#shared/types/thread";
 import { clearCachedPayloadData } from "~/utils/payload-cache";
 
-type PendingMessage = { chatId: string; text: string };
+type PendingMessage = {
+  chatId: string;
+  text: string;
+};
+
 let pendingMessage: PendingMessage | null = null;
+
 const CHAT_PATH = /^\/chat\/[^/]+$/;
 
 function isHomeChatTransition(from: string, to: string) {
@@ -14,22 +19,40 @@ function isHomeChatTransition(from: string, to: string) {
 }
 
 async function navigateWithChatPromptTransition(to: string) {
-  if (!import.meta.client || !document.startViewTransition) return navigateTo(to);
+  if (!import.meta.client || !document.startViewTransition) {
+    return navigateTo(to);
+  }
+
   const route = useRoute();
-  if (!isHomeChatTransition(route.path, to)) return navigateTo(to);
-  const transition = document.startViewTransition(async () => { await navigateTo(to); await nextTick(); });
+  if (!isHomeChatTransition(route.path, to)) {
+    return navigateTo(to);
+  }
+
+  const transition = document.startViewTransition(async () => {
+    await navigateTo(to);
+    await nextTick();
+  });
+
   await transition.finished;
 }
 
 export const THREAD_LIST_KEY = "thread-list";
-interface ThreadListResponse { threads: ThreadSummary[]; }
+
+interface ThreadListResponse {
+  threads: ThreadSummary[];
+}
 
 function upsertThreadInListCache(thread: ThreadSummary) {
-  if (!import.meta.client) return;
+  if (!import.meta.client) {
+    return;
+  }
+
   const nuxtApp = useNuxtApp();
   const cached = nuxtApp.payload.data[THREAD_LIST_KEY] as ThreadListResponse | undefined;
   const threads = cached?.threads ?? [];
-  nuxtApp.payload.data[THREAD_LIST_KEY] = { threads: [thread, ...threads.filter(entry => entry.id !== thread.id)] };
+  nuxtApp.payload.data[THREAD_LIST_KEY] = {
+    threads: [thread, ...threads.filter(entry => entry.id !== thread.id)],
+  };
 }
 
 export async function refreshThreadList() {
@@ -40,11 +63,16 @@ export async function refreshThreadList() {
 export async function startChat(message: string, chatId = crypto.randomUUID()) {
   const text = message.trim();
   if (!text) return;
+
   const api = useIdeApi();
   const { thread } = await api<{ thread: ThreadRecord }>("/api/threads", {
     method: "POST",
-    body: { id: chatId, title: truncateThreadTitle(text) },
+    body: {
+      id: chatId,
+      title: truncateThreadTitle(text),
+    },
   });
+
   upsertThreadInListCache(thread);
   pendingMessage = { chatId, text };
   await refreshThreadList();
@@ -53,6 +81,7 @@ export async function startChat(message: string, chatId = crypto.randomUUID()) {
 
 export function consumePendingMessage(chatId: string) {
   if (pendingMessage?.chatId !== chatId) return null;
+
   const text = pendingMessage.text;
   pendingMessage = null;
   return text;
@@ -68,16 +97,25 @@ export function useChatNavigation(chatId: MaybeRefOrGetter<string>) {
   function consumePendingOnMount(sendMessage: (text: string) => Promise<void>) {
     const id = toValue(chatId);
     const pending = consumePendingMessage(id);
-    if (pending) { void sendMessage(pending); return true; }
+    if (pending) {
+      void sendMessage(pending);
+      return true;
+    }
     return false;
   }
-  return { consumePendingOnMount };
+
+  return {
+    consumePendingOnMount,
+  };
 }
 
 export async function deleteThread(id: string) {
   const api = useIdeApi();
   await api(`/api/threads/${id}`, { method: "DELETE" });
   await refreshThreadList();
+
   const route = useRoute();
-  if (route.params.id === id) await startNewChat();
+  if (route.params.id === id) {
+    await startNewChat();
+  }
 }
