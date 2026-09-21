@@ -1,15 +1,15 @@
 {
-  "name": "personal-agent-template",
-  "version": "0.0.0",
-  "description": "A durable personal AI assistant template built with Eve, Nuxt 4, and Better Auth",
+  "name": "@velclaw/ide",
+  "version": "0.1.0",
+  "description": "Velclaw's connected AI development workspace for projects, agents, code, and infrastructure.",
   "license": "MIT",
-  "author": "Hugo Richard",
+  "author": "Velclaw",
   "repository": {
     "type": "git",
-    "url": "https://github.com/vercel-labs/personal-agent-template"
+    "url": "https://github.com/Velclaw/IDE"
   },
   "bugs": {
-    "url": "https://github.com/vercel-labs/personal-agent-template/issues"
+    "url": "https://github.com/Velclaw/IDE/issues"
   },
   "engines": {
     "node": ">=24"
