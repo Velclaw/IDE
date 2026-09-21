@@ -12,7 +12,6 @@
   --ui-radius: 0;
   --velclaw-violet: #8b5cf6;
   --velclaw-violet-strong: #7c2cff;
-  --velclaw-blue: #355cff;
   overscroll-behavior-y: none;
 }
 
@@ -28,32 +27,17 @@
 }
 
 ::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-}
+::view-transition-new(root) { animation: none; }
 
 * {
   scrollbar-width: thin;
   scrollbar-color: oklch(28% 0.04 285 / 0.65) transparent;
 }
 
-*::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-*::-webkit-scrollbar-thumb {
-  background: oklch(28% 0.04 285 / 0.65);
-  border-radius: 0;
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background: oklch(40% 0.08 285 / 0.75);
-}
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: oklch(28% 0.04 285 / 0.65); border-radius: 0; }
+*::-webkit-scrollbar-thumb:hover { background: oklch(40% 0.08 285 / 0.75); }
 
 @layer base {
   body {
@@ -61,12 +45,7 @@
     background: var(--ui-bg);
   }
 
-  button,
-  input,
-  textarea,
-  select {
-    border-radius: 0;
-  }
+  button, input, textarea, select { border-radius: 0; }
 
   :focus-visible {
     outline: 1px solid var(--velclaw-violet);
@@ -82,11 +61,22 @@
 .velclaw-brand-glow,
 .hero-glow {
   background:
-    radial-gradient(
-      ellipse 80% 50% at 50% -10%,
+    radial-gradient(ellipse 80% 50% at 50% -10%,
       color-mix(in oklab, var(--velclaw-violet) 13%, transparent),
-      transparent 72%
-    );
+      transparent 72%);
+}
+
+.velclaw-panel {
+  border: 1px solid color-mix(in oklab, var(--velclaw-violet) 16%, var(--ui-border));
+  background: color-mix(in oklab, var(--ui-bg-elevated) 92%, transparent);
+}
+
+.velclaw-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
 html.dark .shiki span {
