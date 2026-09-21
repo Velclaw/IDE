@@ -144,7 +144,7 @@ defineShortcuts({
       </template>
 
       <template #footer>
-        <EcosystemPanel v-if="!sidebarOpen || true" class="mx-2 mt-2" />
+        <EcosystemPanel class="mx-2 mt-2" />
       </template>
     </UDashboardSidebar>
 
