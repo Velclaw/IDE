@@ -58,7 +58,7 @@ defineShortcuts({
       collapsible
       resizable
       :menu="{ inset: false }"
-      class="border-r border-default py-3 dark:[--ui-bg-elevated:var(--ui-bg-muted)]"
+      class="border-r border-violet-500/15 bg-[#08070d] py-3 dark:[--ui-bg-elevated:var(--ui-bg-muted)]"
     >
       <template #header="{ collapsed }">
         <NuxtLink
@@ -67,7 +67,7 @@ defineShortcuts({
           :class="collapsed ? 'mx-auto' : 'gap-2 px-2'"
         >
           <AppLogo class="h-7 w-7 shrink-0" />
-          <span v-if="!collapsed" class="font-mono text-sm font-semibold tracking-[0.16em] text-highlighted">
+          <span v-if="!collapsed" class="font-mono text-sm font-bold tracking-[0.18em] text-white">
             VELCLAW / IDE
           </span>
         </NuxtLink>
@@ -107,13 +107,13 @@ defineShortcuts({
                 :value="kbd"
                 size="sm"
                 variant="soft"
-                class="rounded-none bg-accented/50"
+                class="rounded-none bg-violet-500/10"
               />
             </div>
           </template>
         </UNavigationMenu>
 
-        <div v-if="!collapsed" class="mt-5 border-t border-default pt-4">
+        <div v-if="!collapsed" class="mt-5 border-t border-violet-500/10 pt-4">
           <div class="px-2 pb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
             Ecosystem
           </div>
