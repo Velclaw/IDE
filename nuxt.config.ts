@@ -59,7 +59,7 @@ export default defineNuxtConfig({
         { name: "robots", content: "index, follow" },
       ],
       link: [
-        { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+        { rel: "icon", href: `${process.env.NUXT_APP_BASE_URL || "/"}favicon.svg`, type: "image/svg+xml" },
       ],
     },
   },
