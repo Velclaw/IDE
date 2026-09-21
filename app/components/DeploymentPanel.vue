@@ -8,6 +8,7 @@ const actionPending = ref<"cancel" | "retry" | "rollback" | "">("")
 const actionError = ref("")
 const selected = computed(() => data.value?.deployments.find(item => item.id === selectedId.value) || data.value?.deployments[0])
 watch(() => data.value?.deployments, items => { if (selectedId.value && !items?.some(item => item.id === selectedId.value)) selectedId.value = ""; if (!selectedId.value && items?.length) selectedId.value = items[0].id }, { immediate: true })
+/** Returns the text color class for a deployment status. */
 const statusClass = (status: KubeOpsDeployment["status"]) => ({ ready: "text-green-400", failed: "text-red-400", building: "text-amber-400", queued: "text-amber-400", waiting_approval: "text-amber-400", cancelled: "text-muted" }[status] || "text-muted")
 const terminal = computed(() => !selected.value || ["ready", "failed", "cancelled"].includes(selected.value.status))
 /**

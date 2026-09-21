@@ -7,6 +7,7 @@ import { compileScript, parse } from "vue/compiler-sfc"
 
 const componentUrl = new URL("../../app/components/DeploymentPanel.vue", import.meta.url)
 
+/** Loads the component script with a stubbed deployment composable. */
 async function loadComponent(useKubeOpsDeployments) {
   const source = await readFile(componentUrl, "utf8")
   const { descriptor, errors } = parse(source, { filename: componentUrl.pathname })
@@ -53,6 +54,7 @@ async function loadComponent(useKubeOpsDeployments) {
   return module.exports.default
 }
 
+/** Creates a ready deployment fixture with optional overrides. */
 function deployment(overrides = {}) {
   return {
     id: "deployment-1",
@@ -74,6 +76,7 @@ function deployment(overrides = {}) {
   }
 }
 
+/** Renders the panel script with controlled deployment dependencies. */
 async function renderPanel({ deployments, action, refresh = async () => {} }) {
   const component = await loadComponent(() => ({
     data: vue.ref({ deployments }),
@@ -86,6 +89,7 @@ async function renderPanel({ deployments, action, refresh = async () => {} }) {
   return () => render({}, [])
 }
 
+/** Visits each node in a rendered vnode tree. */
 function visit(vnode, callback) {
   if (!vnode || typeof vnode !== "object") return
   callback(vnode)
@@ -94,6 +98,7 @@ function visit(vnode, callback) {
   }
 }
 
+/** Finds a rendered button by label. */
 function findButton(vnode, label) {
   let result
   visit(vnode, child => {
@@ -102,6 +107,7 @@ function findButton(vnode, label) {
   return result
 }
 
+/** Collects text from a rendered vnode tree. */
 function renderedText(vnode) {
   const text = []
   visit(vnode, child => {

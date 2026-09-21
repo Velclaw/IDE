@@ -47,6 +47,7 @@ after(() => {
   else process.env.KUBEOPS_CONTROL_PLANE_TOKEN = originalEnvironment.token
 })
 
+/** Creates an action request event with overridable route data. */
 function event(options = {}) {
   const id = Object.hasOwn(options, "id") ? options.id : "deployment-1"
   const action = Object.hasOwn(options, "action") ? options.action : "rollback"

@@ -22,6 +22,7 @@ const UButtonStub = defineComponent({
   },
 })
 
+/** Creates a deployment fixture with the requested status and ID. */
 function deployment(status: KubeOpsDeployment["status"], id = `${status}-deployment`): KubeOpsDeployment {
   return {
     id,
@@ -80,6 +81,7 @@ describe("DeploymentPanel", () => {
     vi.unstubAllGlobals()
   })
 
+  /** Mounts the deployment panel and waits for its initial refresh. */
   async function render() {
     wrapper = mount(DeploymentPanel, {
       props: { workspaceId: "workspace-1" },
@@ -89,6 +91,7 @@ describe("DeploymentPanel", () => {
     return wrapper
   }
 
+  /** Finds an action button by its visible label. */
   function actionButton(label: string) {
     return wrapper?.findAll("button").find(button => button.text() === label)
   }
