@@ -15,7 +15,10 @@ export function useKubeOpsDeployments(workspaceId: Ref<string>) {
     key: computed(() => `kubeops-deployments-${workspaceId.value}`), headers: requestHeaders, default: () => ({ deployments: [] }), server: true, immediate: false,
   })
 
-  /** Runs an action against a deployment in the current workspace. */
+  /**
+   * Runs an action against a deployment in the current workspace and returns
+   * the deployment reported by the API.
+   */
   async function action(id: string, actionName: "cancel" | "retry" | "rollback") {
     return await $fetch<{ deployment: KubeOpsDeployment }>("/api/kubeops/deployments/" + encodeURIComponent(id) + "/action", { method: "POST", headers: requestHeaders.value, body: { action: actionName } })
   }
