@@ -12,14 +12,25 @@ services:
       HOST: 0.0.0.0
       PORT: 3000
       NUXT_APP_BASE_URL: /ide/
-      BETTER_AUTH_URL: https://velclaw.cfd/ide
-      NUXT_PUBLIC_SITE_URL: https://velclaw.cfd
+      BETTER_AUTH_URL: ${VELCLAW_PUBLIC_SCHEME:-https}://${VELCLAW_PUBLIC_DOMAIN:-velclaw.cfd}/ide
+      NUXT_PUBLIC_SITE_URL: ${VELCLAW_PUBLIC_SCHEME:-https}://${VELCLAW_PUBLIC_DOMAIN:-velclaw.cfd}
+    security_opt:
+      - no-new-privileges:true
+    expose:
+      - "3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/ide/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
     labels:
       - traefik.enable=true
       - traefik.docker.network=velclaw-runtime
-      - traefik.http.routers.velclaw-ide.rule=Host(`velclaw.cfd`) && PathPrefix(`/ide`)
-      - traefik.http.routers.velclaw-ide.entrypoints=websecure
-      - traefik.http.routers.velclaw-ide.tls=true
+      - traefik.http.routers.velclaw-ide.rule=Host(`${VELCLAW_PUBLIC_DOMAIN:-velclaw.cfd}`) && PathPrefix(`/ide`)
+      - traefik.http.routers.velclaw-ide.priority=100
+      - traefik.http.routers.velclaw-ide.entrypoints=${VELCLAW_TRAEFIK_ENTRYPOINT:-websecure}
+      - traefik.http.routers.velclaw-ide.tls=${VELCLAW_TLS_ENABLED:-true}
       - traefik.http.routers.velclaw-ide.tls.certresolver=letsencrypt
       - traefik.http.routers.velclaw-ide.middlewares=velclaw-ide-strip
       - traefik.http.middlewares.velclaw-ide-strip.stripprefix.prefixes=/ide
