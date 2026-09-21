@@ -7,14 +7,24 @@
 }
 
 :root {
-  --ui-primary: black;
+  --ui-primary: #8b5cf6;
   --ui-container: var(--container-3xl);
-  --ui-radius: 0.15rem;
+  --ui-radius: 0;
+  --velclaw-violet: #8b5cf6;
+  --velclaw-violet-strong: #7c2cff;
+  --velclaw-blue: #355cff;
   overscroll-behavior-y: none;
 }
 
 .dark {
-  --ui-primary: white;
+  --ui-primary: #a78bfa;
+  --ui-bg: oklch(8% 0.015 285);
+  --ui-bg-muted: oklch(10% 0.018 285);
+  --ui-bg-elevated: oklch(13% 0.02 285);
+  --ui-bg-accented: oklch(18% 0.025 285);
+  --ui-border: oklch(25% 0.04 285);
+  --ui-border-muted: oklch(20% 0.03 285);
+  --ui-border-accented: oklch(31% 0.07 285);
 }
 
 ::view-transition-old(root),
@@ -24,7 +34,7 @@
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: oklch(25% 0 0 / 0.5) transparent;
+  scrollbar-color: oklch(28% 0.04 285 / 0.65) transparent;
 }
 
 *::-webkit-scrollbar {
@@ -37,35 +47,44 @@
 }
 
 *::-webkit-scrollbar-thumb {
-  background: oklch(25% 0 0 / 0.5);
-  border-radius: 3px;
+  background: oklch(28% 0.04 285 / 0.65);
+  border-radius: 0;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background: oklch(35% 0 0 / 0.6);
-}
-
-.dark {
-  --ui-bg: oklch(14.5% 0 0);
-  --ui-bg-muted: oklch(17.5% 0 0);
-  --ui-bg-elevated: oklch(20.5% 0 0);
-  --ui-bg-accented: oklch(26.9% 0 0);
-  --ui-border: oklch(26.9% 0 0);
-  --ui-border-muted: oklch(23% 0 0);
-  --ui-border-accented: oklch(30% 0 0);
+  background: oklch(40% 0.08 285 / 0.75);
 }
 
 @layer base {
   body {
     @apply antialiased;
+    background: var(--ui-bg);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    border-radius: 0;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--velclaw-violet);
+    outline-offset: 2px;
   }
 }
 
+.velclaw-shell {
+  border: 1px solid color-mix(in oklab, var(--velclaw-violet) 28%, transparent);
+  box-shadow: 0 0 28px color-mix(in oklab, var(--velclaw-violet) 7%, transparent);
+}
+
+.velclaw-brand-glow,
 .hero-glow {
   background:
     radial-gradient(
-      ellipse 90% 60% at 50% -15%,
-      color-mix(in oklab, var(--ui-text-toned) 14%, transparent),
+      ellipse 80% 50% at 50% -10%,
+      color-mix(in oklab, var(--velclaw-violet) 13%, transparent),
       transparent 72%
     );
 }
