@@ -18,7 +18,12 @@ export function recordAuthorizationEvent(event: { type: string; data: Record<str
       name: string;
       description: string;
       webhookUrl?: string;
-      authorization?: { url?: string; userCode?: string; expiresAt?: string; instructions?: string };
+      authorization?: {
+        url?: string;
+        userCode?: string;
+        expiresAt?: string;
+        instructions?: string;
+      };
     };
 
     const next = new Map(challengesByName.value);
@@ -41,31 +46,53 @@ export function recordAuthorizationEvent(event: { type: string; data: Record<str
       outcome: AuthorizationChallengeState["outcome"];
       reason?: string;
     };
+
     const existing = challengesByName.value.get(data.name);
-    if (!existing) return;
+    if (!existing) {
+      return;
+    }
 
     const next = new Map(challengesByName.value);
-    if (data.outcome === "authorized") next.delete(data.name);
-    else next.set(data.name, { ...existing, outcome: data.outcome, reason: data.reason });
+
+    if (data.outcome === "authorized") {
+      next.delete(data.name);
+    }
+    else {
+      next.set(data.name, {
+        ...existing,
+        outcome: data.outcome,
+        reason: data.reason,
+      });
+    }
+
     challengesByName.value = next;
   }
 }
 
 export function getPendingChallenge(connectionName: string) {
   const challenge = challengesByName.value.get(connectionName);
-  if (!challenge || challenge.outcome) return undefined;
+  if (!challenge || challenge.outcome) {
+    return undefined;
+  }
   return challenge;
 }
 
 export async function resumeEveAuthorization(webhookUrl: string) {
-  await fetch(webhookUrl, { method: "GET", credentials: "include" });
+  await fetch(webhookUrl, {
+    method: "GET",
+    credentials: "include",
+  });
 }
 
 export async function resolveAuthorizationChallenge(connectionName: string) {
   const challenge = getPendingChallenge(connectionName);
-  if (!challenge) return false;
+  if (!challenge) {
+    return false;
+  }
 
-  if (challenge.webhookUrl) await resumeEveAuthorization(challenge.webhookUrl);
+  if (challenge.webhookUrl) {
+    await resumeEveAuthorization(challenge.webhookUrl);
+  }
 
   const next = new Map(challengesByName.value);
   next.delete(connectionName);
@@ -81,28 +108,41 @@ export function useAuthorizationChallenges() {
   const pendingChallenges = computed(() =>
     [...challengesByName.value.values()].filter((challenge) => !challenge.outcome),
   );
+
   const failedChallenges = computed(() =>
     [...challengesByName.value.values()].filter((challenge) => !!challenge.outcome && challenge.outcome !== "authorized"),
   );
 
   async function tryResumeConnectedChallenges(options?: { skipIfBusy?: boolean }) {
-    if (options?.skipIfBusy) return;
+    if (options?.skipIfBusy) {
+      return;
+    }
 
     const pending = pendingChallenges.value.filter((challenge) => challenge.webhookUrl);
-    if (!pending.length) return;
+    if (!pending.length) {
+      return;
+    }
 
     let connectors: Array<{ connectionName: string; status: { state: string } }>;
     try {
       connectors = await useIdeApi()("/api/connectors");
-    } catch {
+    }
+    catch {
       return;
     }
 
     for (const challenge of pending) {
       const connector = connectors.find((entry) => entry.connectionName === challenge.name);
-      if (connector?.status.state === "connected") await resolveAuthorizationChallenge(challenge.name);
+      if (connector?.status.state === "connected") {
+        await resolveAuthorizationChallenge(challenge.name);
+      }
     }
   }
 
-  return { pendingChallenges, failedChallenges, clearAuthorizationChallenges, tryResumeConnectedChallenges };
+  return {
+    pendingChallenges,
+    failedChallenges,
+    clearAuthorizationChallenges,
+    tryResumeConnectedChallenges,
+  };
 }
