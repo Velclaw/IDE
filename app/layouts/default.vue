@@ -6,6 +6,7 @@ const sidebarOpen = ref(false);
 const searchOpen = ref(false);
 
 const { threads, pending, refresh } = useThreadList();
+const workspaceId = useState<string>("velclaw-workspace-id", () => "");
 
 const ecosystemLinks = [
   { label: "Velclaw Core", description: "Core platform", href: "https://github.com/Velclaw/VELCLAW", icon: "i-lucide-box" },
@@ -154,6 +155,7 @@ defineShortcuts({
 
     <div class="velclaw-shell m-0 flex flex-1 min-w-0 flex-col overflow-hidden bg-muted lg:ml-0">
       <WorkspaceBar />
+      <DeploymentPanel v-if="workspaceId" :workspace-id="workspaceId" />
       <div class="min-h-0 flex-1 overflow-hidden">
         <slot />
       </div>
