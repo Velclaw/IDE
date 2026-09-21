@@ -95,3 +95,15 @@ html.dark .shiki span {
   font-weight: var(--shiki-dark-font-weight) !important;
   text-decoration: var(--shiki-dark-text-decoration) !important;
 }
+
+.velclaw-panel {
+  border: 1px solid color-mix(in oklab, var(--velclaw-violet) 18%, transparent);
+  background: color-mix(in oklab, var(--ui-bg-elevated) 72%, transparent);
+}
+.velclaw-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
