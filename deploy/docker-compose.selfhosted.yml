@@ -1,0 +1,37 @@
+services:
+  velclaw-ide:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      secrets:
+        - database_url
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      NUXT_APP_BASE_URL: /ide/
+      BETTER_AUTH_URL: https://velclaw.cfd/ide
+      NUXT_PUBLIC_SITE_URL: https://velclaw.cfd
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=velclaw-runtime
+      - traefik.http.routers.velclaw-ide.rule=Host(`velclaw.cfd`) && PathPrefix(`/ide`)
+      - traefik.http.routers.velclaw-ide.entrypoints=websecure
+      - traefik.http.routers.velclaw-ide.tls=true
+      - traefik.http.routers.velclaw-ide.tls.certresolver=letsencrypt
+      - traefik.http.routers.velclaw-ide.middlewares=velclaw-ide-strip
+      - traefik.http.middlewares.velclaw-ide-strip.stripprefix.prefixes=/ide
+      - traefik.http.services.velclaw-ide.loadbalancer.server.port=3000
+    networks:
+      - velclaw-runtime
+
+networks:
+  velclaw-runtime:
+    external: true
+    name: velclaw-runtime
+
+secrets:
+  database_url:
+    environment: DATABASE_URL
