@@ -2,6 +2,9 @@ import { getErrorStatus, getSetupStatus } from "#shared/utils/status";
 import type { ConnectorSummary } from "#shared/types/connector";
 import { getPendingChallenge } from "~/composables/chat/useAuthorizationChallenges";
 
+/**
+ * Connect / test / revoke actions and derived UI state for one connector row.
+ */
 export function useConnector(
   connector: () => ConnectorSummary,
   onRefresh?: () => void,
@@ -103,8 +106,25 @@ export function useConnector(
   }
 
   return {
-    status, canConnect, isConnected, needsSetup, setupStatus, errorStatus, hintLines,
-    connecting, testing, revoking, showRevokeModal, showTestResults, testResults,
-    actionError, parsedResults, resultsHeading, connect, test, revoke, clearResults,
+    status,
+    canConnect,
+    isConnected,
+    needsSetup,
+    setupStatus,
+    errorStatus,
+    hintLines,
+    connecting,
+    testing,
+    revoking,
+    showRevokeModal,
+    showTestResults,
+    testResults,
+    actionError,
+    parsedResults,
+    resultsHeading,
+    connect,
+    test,
+    revoke,
+    clearResults,
   };
 }
