@@ -3,15 +3,11 @@ import type { VelclawWorkspace } from "~/composables/useWorkspaces";
 
 const { data, pending } = useWorkspaces();
 const selectedId = useState<string>("velclaw-workspace-id", () => "");
-
 const selected = computed(() => data.value?.workspaces.find(item => item.id === selectedId.value));
-watch(
-  () => data.value?.workspaces,
-  workspaces => {
-    if (!selectedId.value && workspaces?.length) selectedId.value = workspaces[0].id;
-  },
-  { immediate: true },
-);
+
+watch(() => data.value?.workspaces, workspaces => {
+  if (!selectedId.value && workspaces?.length) selectedId.value = workspaces[0].id;
+}, { immediate: true });
 
 const deployPending = ref(false);
 const deployError = ref("");
@@ -45,9 +41,7 @@ async function deploy() {
 <template>
   <section class="border-b border-default bg-elevated/10 px-4 py-3">
     <div class="flex flex-wrap items-center gap-3">
-      <div class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
-        Workspace
-      </div>
+      <div class="velclaw-label text-muted">Workspace</div>
       <USelect
         v-model="selectedId"
         :items="data?.workspaces.map(workspace => ({ label: workspace.name, value: workspace.id })) || []"
@@ -65,21 +59,20 @@ async function deploy() {
         icon="i-lucide-rocket"
         size="sm"
         square
+        color="primary"
         :loading="deployPending"
-        class="rounded-none"
+        class="rounded-none font-mono"
         @click="deploy"
       />
-      <span v-else class="font-mono text-[10px] text-muted">
-        UNCONFIGURED
-      </span>
+      <span v-else class="font-mono text-[10px] text-amber-400">UNCONFIGURED</span>
     </div>
     <div v-if="selected" class="mt-2 truncate font-mono text-[10px] text-muted">
       {{ selected.repoUrl }}
     </div>
     <div v-if="deployedId" class="mt-2 font-mono text-[10px] text-green-400">
-      Deployment queued: {{ deployedId }}
+      DEPLOYMENT QUEUED · {{ deployedId }}
     </div>
-    <div v-if="deployError" class="mt-2 font-mono text-[10px] text-red-400">
+    <div v-if="deployError" class="mt-2 border border-red-500/30 px-2 py-1 font-mono text-[10px] text-red-400">
       {{ deployError }}
     </div>
   </section>
