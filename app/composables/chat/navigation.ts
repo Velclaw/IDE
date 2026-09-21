@@ -64,7 +64,8 @@ export async function startChat(message: string, chatId = crypto.randomUUID()) {
   const text = message.trim();
   if (!text) return;
 
-  const { thread } = await $fetch<{ thread: ThreadRecord }>("/api/threads", {
+  const api = useIdeApi();
+  const { thread } = await api<{ thread: ThreadRecord }>("/api/threads", {
     method: "POST",
     body: {
       id: chatId,
@@ -109,7 +110,8 @@ export function useChatNavigation(chatId: MaybeRefOrGetter<string>) {
 }
 
 export async function deleteThread(id: string) {
-  await $fetch(`/api/threads/${id}`, { method: "DELETE" });
+  const api = useIdeApi();
+  await api(`/api/threads/${id}`, { method: "DELETE" });
   await refreshThreadList();
 
   const route = useRoute();

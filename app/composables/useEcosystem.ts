@@ -14,9 +14,11 @@ export type EcosystemService = {
 };
 
 export function useEcosystem() {
+  const config = useRuntimeConfig();
   return useFetch<{ name: string; version: number; services: EcosystemService[] }>(
     "/api/ecosystem",
     {
+      baseURL: config.app.baseURL,
       key: "velclaw-ecosystem",
       default: () => ({ name: "Velclaw ecosystem", version: 1, services: [] }),
       server: true,

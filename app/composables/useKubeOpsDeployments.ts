@@ -10,14 +10,25 @@ export type KubeOpsDeployment = {
  * cancelling, retrying, or rolling back its deployments.
  */
 export function useKubeOpsDeployments(workspaceId: Ref<string>) {
+  const config = useRuntimeConfig();
+  const api = useIdeApi();
   const requestHeaders = computed(() => workspaceId.value ? { "x-kubeops-workspace": workspaceId.value } : {})
   const list = useFetch<{ deployments: KubeOpsDeployment[] }>("/api/kubeops/deployments", {
-    key: computed(() => `kubeops-deployments-${workspaceId.value}`), headers: requestHeaders, default: () => ({ deployments: [] }), server: true, immediate: false,
+    baseURL: config.app.baseURL,
+    key: computed(() => `kubeops-deployments-${workspaceId.value}`),
+    headers: requestHeaders,
+    default: () => ({ deployments: [] }),
+    server: true,
+    immediate: false,
   })
 
   /** Posts an action in the current workspace and returns the deployment response. */
   async function action(id: string, actionName: "cancel" | "retry" | "rollback") {
-    return await $fetch<{ deployment: KubeOpsDeployment }>("/api/kubeops/deployments/" + encodeURIComponent(id) + "/action", { method: "POST", headers: requestHeaders.value, body: { action: actionName } })
+    return await api<{ deployment: KubeOpsDeployment }>("/api/kubeops/deployments/" + encodeURIComponent(id) + "/action", {
+      method: "POST",
+      headers: requestHeaders.value,
+      body: { action: actionName },
+    })
   }
 
   return { ...list, action }

@@ -6,7 +6,9 @@ interface ThreadListResponse {
 }
 
 export function useThreadList() {
+  const config = useRuntimeConfig();
   const { data, pending, refresh, error } = useFetch<ThreadListResponse>("/api/threads", {
+    baseURL: config.app.baseURL,
     key: THREAD_LIST_KEY,
     ...payloadCacheOptions,
   });

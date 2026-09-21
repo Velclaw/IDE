@@ -29,12 +29,6 @@ importers:
       '@shikijs/langs':
         specifier: ^4.4.3
         version: 4.4.3
-      '@vercel/analytics':
-        specifier: ^2.0.1
-        version: 2.0.1(nuxt@4.5.2(5ffc057effb09bdf0cdd1376681584e7))(react@19.2.6)(vue@3.5.42(typescript@6.0.3))
-      '@vercel/connect':
-        specifier: 2.0.1
-        version: 2.0.1(5e5aadc862fdd5e7d98de2554cad46a8)
       ai:
         specifier: ^7.0.85
         version: 7.0.85(zod@4.5.4)

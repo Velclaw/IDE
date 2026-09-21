@@ -11,7 +11,9 @@ const LOCALES = [
 ];
 
 export function useProfile() {
+  const config = useRuntimeConfig();
   const { data, pending, error, refresh } = useFetch<ProfileResponse>("/api/profile", {
+    baseURL: config.app.baseURL,
     key: "user-profile",
     ...payloadCacheOptions,
   });
@@ -19,7 +21,7 @@ export function useProfile() {
   const profile = computed(() => data.value?.profile);
 
   async function saveProfile(patch: UserProfilePatch) {
-    const result = await $fetch<ProfileResponse>("/api/profile", {
+    const result = await useIdeApi()<ProfileResponse>("/api/profile", {
       method: "PATCH",
       body: patch,
     });

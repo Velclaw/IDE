@@ -36,6 +36,7 @@ export function useConnector(
   );
 
   const resultsHeading = computed(() => testResultsHeading(connector().id));
+  const api = useIdeApi();
 
   async function connect() {
     connecting.value = true;
@@ -45,7 +46,7 @@ export function useConnector(
       const resumeUrl = pending?.webhookUrl;
       const query = resumeUrl ? `?resumeUrl=${encodeURIComponent(resumeUrl)}` : "";
 
-      const { url } = await $fetch<{ url: string }>(`/api/integrations/${id.value}/connect${query}`, {
+      const { url } = await api<{ url: string }>(`/api/integrations/${id.value}/connect${query}`, {
         method: "POST",
       });
       await navigateTo(url, { external: true });
@@ -64,7 +65,7 @@ export function useConnector(
     testResults.value = null;
     showTestResults.value = false;
     try {
-      const { results } = await $fetch<{ results: string[] }>(`/api/integrations/${id.value}/test`, {
+      const { results } = await api<{ results: string[] }>(`/api/integrations/${id.value}/test`, {
         method: "POST",
       });
       testResults.value = results;
@@ -83,7 +84,7 @@ export function useConnector(
     revoking.value = true;
     actionError.value = null;
     try {
-      await $fetch(`/api/integrations/${id.value}/revoke`, {
+      await api(`/api/integrations/${id.value}/revoke`, {
         method: "POST",
       });
       testResults.value = null;
