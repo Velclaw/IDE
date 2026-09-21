@@ -180,4 +180,24 @@ describe("DeploymentPanel", () => {
     expect(refresh).toHaveBeenCalledOnce()
     expect(actionButton("Rollback")?.attributes("disabled")).toBeUndefined()
   })
+
+  it("clears a previous rollback error when a later attempt succeeds", async () => {
+    const current = deployment("ready")
+    data.value = { deployments: [current] }
+    action
+      .mockRejectedValueOnce(new Error("Rollback temporarily unavailable"))
+      .mockResolvedValueOnce({ deployment: current })
+    await render()
+
+    await actionButton("Rollback")?.trigger("click")
+    await flushPromises()
+    expect(wrapper?.text()).toContain("Rollback temporarily unavailable")
+
+    await actionButton("Rollback")?.trigger("click")
+    await flushPromises()
+
+    expect(action).toHaveBeenCalledTimes(2)
+    expect(wrapper?.text()).not.toContain("Rollback temporarily unavailable")
+    expect(refresh).toHaveBeenCalledTimes(2)
+  })
 })

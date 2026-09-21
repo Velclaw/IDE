@@ -81,4 +81,17 @@ describe("useKubeOpsDeployments", () => {
       headers: { "x-kubeops-workspace": "workspace-b" },
     }))
   })
+
+  it("omits the workspace header when the workspace is cleared before an action", async () => {
+    const workspaceId = ref("workspace-a")
+    fetchMock.mockResolvedValue({ deployment: { id: "rollback-deployment" } })
+    const deployments = useKubeOpsDeployments(workspaceId)
+    workspaceId.value = ""
+
+    await deployments.action("deployment-1", "rollback")
+
+    expect(fetchMock).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({
+      headers: {},
+    }))
+  })
 })

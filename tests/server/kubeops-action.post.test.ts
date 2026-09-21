@@ -119,6 +119,24 @@ describe("KubeOps deployment action endpoint", () => {
     })
   })
 
+  it.each([
+    { body: JSON.stringify({}), label: "missing" },
+    { body: JSON.stringify({ error: "" }), label: "empty" },
+  ])("uses the fallback message when the upstream error is $label", async ({ body }) => {
+    fetchMock.mockResolvedValue(new Response(body, {
+      status: 502,
+      headers: { "content-type": "application/json" },
+    }))
+
+    await expect(handler({
+      params: { id: "deployment-1" },
+      body: { action: "rollback" },
+    })).rejects.toMatchObject<HttpError>({
+      statusCode: 502,
+      statusMessage: "KubeOps action failed",
+    })
+  })
+
   it("returns a useful fallback when KubeOps sends invalid JSON", async () => {
     fetchMock.mockResolvedValue(new Response("not json", { status: 502 }))
 
