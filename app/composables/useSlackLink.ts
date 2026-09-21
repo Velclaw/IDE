@@ -9,6 +9,7 @@ export function useSlackLink() {
     server: false,
     ...payloadCacheOptions,
   });
+
   const api = useIdeApi();
 
   const isLinked = computed(() => data.value?.linked === true);
@@ -20,10 +21,22 @@ export function useSlackLink() {
     try {
       await api("/api/slack/link/code", { method: "POST" });
       await refresh();
-      toast.add({ title: "Link code ready", description: "Send it to @V in Slack to finish linking.", color: "success", icon: "i-lucide-link" });
-    } catch (cause) {
-      toast.add({ title: "Could not generate code", description: cause instanceof Error ? cause.message : "Try again.", color: "error", icon: "i-lucide-alert-circle" });
-    } finally {
+      toast.add({
+        title: "Link code ready",
+        description: "Send it to @V in Slack to finish linking.",
+        color: "success",
+        icon: "i-lucide-link",
+      });
+    }
+    catch (cause) {
+      toast.add({
+        title: "Could not generate code",
+        description: cause instanceof Error ? cause.message : "Try again.",
+        color: "error",
+        icon: "i-lucide-alert-circle",
+      });
+    }
+    finally {
       generating.value = false;
     }
   }
@@ -33,5 +46,15 @@ export function useSlackLink() {
     await refresh();
   }
 
-  return { data, pending, error, refresh, isLinked, pendingCode, generating, generateLinkCode, unlinkSlack };
+  return {
+    data,
+    pending,
+    error,
+    refresh,
+    isLinked,
+    pendingCode,
+    generating,
+    generateLinkCode,
+    unlinkSlack,
+  };
 }
