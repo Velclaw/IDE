@@ -74,7 +74,7 @@ const quickChats = [
               {{ greeting }}
             </h1>
             <p class="text-sm text-muted sm:text-base">
-              V — your personal agent
+              Velclaw IDE — connected development workspace
             </p>
           </div>
 
@@ -103,7 +103,7 @@ const quickChats = [
               size="sm"
               color="neutral"
               variant="outline"
-              class="rounded-full"
+              class="rounded-none"
               @click="quickChat.action()"
             />
           </div>

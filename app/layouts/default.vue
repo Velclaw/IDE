@@ -152,8 +152,11 @@ defineShortcuts({
       :groups="searchGroups"
     />
 
-    <div class="velclaw-shell m-0 flex flex-1 min-w-0 overflow-hidden bg-muted lg:ml-0">
-      <slot />
+    <div class="velclaw-shell m-0 flex flex-1 min-w-0 flex-col overflow-hidden bg-muted lg:ml-0">
+      <WorkspaceBar />
+      <div class="min-h-0 flex-1 overflow-hidden">
+        <slot />
+      </div>
     </div>
   </UDashboardGroup>
 </template>
