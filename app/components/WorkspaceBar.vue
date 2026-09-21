@@ -43,9 +43,9 @@ async function deploy() {
 </script>
 
 <template>
-  <section class="border-b border-default bg-elevated/10 px-4 py-3">
+  <section class="border-b border-violet-500/10 bg-[#0a0912] px-4 py-3">
     <div class="flex flex-wrap items-center gap-3">
-      <div class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
+      <div class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-white/40">
         Workspace
       </div>
       <USelect
@@ -56,7 +56,7 @@ async function deploy() {
         size="sm"
         :ui="{ base: 'rounded-none font-mono' }"
       />
-      <span v-if="selected" class="font-mono text-[10px] text-muted">
+      <span v-if="selected" class="font-mono text-[10px] text-white/40">
         {{ selected.environment }} · {{ selected.defaultBranch }}
       </span>
       <UButton
@@ -69,14 +69,14 @@ async function deploy() {
         class="rounded-none"
         @click="deploy"
       />
-      <span v-else class="font-mono text-[10px] text-muted">
+      <span v-else class="font-mono text-[10px] text-white/40">
         UNCONFIGURED
       </span>
     </div>
-    <div v-if="selected" class="mt-2 truncate font-mono text-[10px] text-muted">
+    <div v-if="selected" class="mt-2 truncate font-mono text-[10px] text-white/40">
       {{ selected.repoUrl }}
     </div>
-    <div v-if="deployedId" class="mt-2 font-mono text-[10px] text-green-400">
+    <div v-if="deployedId" class="mt-2 font-mono text-[10px] text-emerald-400">
       Deployment queued: {{ deployedId }}
     </div>
     <div v-if="deployError" class="mt-2 font-mono text-[10px] text-red-400">
