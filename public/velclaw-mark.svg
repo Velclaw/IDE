@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Velclaw</title>
+  <desc id="desc">Velclaw V mark</desc>
+  <defs>
+    <linearGradient id="g" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7c2cff"/>
+      <stop offset=".55" stop-color="#355cff"/>
+      <stop offset="1" stop-color="#16b9ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="0" fill="#0b0812" stroke="url(#g)" stroke-width="1.5"/>
+  <path d="M15 14 L25 14 L32 35 L39 14 L49 14 L36 51 L28 51 Z" fill="url(#g)"/>
+  <path d="M20 42 L32 30 L44 42" fill="none" stroke="#f4f0e6" stroke-width="2" stroke-linecap="square" opacity=".9"/>
+</svg>
