@@ -6,22 +6,24 @@ export type KubeOpsDeployment = {
 };
 
 export function useKubeOpsDeployments(workspaceId: Ref<string>) {
-  const requestHeaders = computed(() => workspaceId.value ? { "x-kubeops-workspace": workspaceId.value } : {})
+  const config = useRuntimeConfig();
+  const requestHeaders = computed(() => workspaceId.value ? { "x-kubeops-workspace": workspaceId.value } : {});
   const list = useFetch<{ deployments: KubeOpsDeployment[] }>("/api/kubeops/deployments", {
+    baseURL: config.app.baseURL,
     key: computed(() => `kubeops-deployments-${workspaceId.value}`),
     headers: requestHeaders,
     default: () => ({ deployments: [] }),
     server: true,
     immediate: false,
-  })
+  });
 
   async function action(id: string, actionName: "cancel" | "retry") {
-    return await $fetch<{ deployment: KubeOpsDeployment }>("/api/kubeops/deployments/" + encodeURIComponent(id) + "/action", {
+    return await useIdeApi()< { deployment: KubeOpsDeployment }>("/api/kubeops/deployments/" + encodeURIComponent(id) + "/action", {
       method: "POST",
       headers: requestHeaders.value,
       body: { action: actionName },
-    })
+    });
   }
 
-  return { ...list, action }
+  return { ...list, action };
 }
