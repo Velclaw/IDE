@@ -10,6 +10,10 @@ const selected = computed(() => data.value?.deployments.find(item => item.id ===
 watch(() => data.value?.deployments, items => { if (selectedId.value && !items?.some(item => item.id === selectedId.value)) selectedId.value = ""; if (!selectedId.value && items?.length) selectedId.value = items[0].id }, { immediate: true })
 const statusClass = (status: KubeOpsDeployment["status"]) => ({ ready: "text-green-400", failed: "text-red-400", building: "text-amber-400", queued: "text-amber-400", waiting_approval: "text-amber-400", cancelled: "text-muted" }[status] || "text-muted")
 const terminal = computed(() => !selected.value || ["ready", "failed", "cancelled"].includes(selected.value.status))
+/**
+ * Runs an action for the selected deployment, selects any deployment returned
+ * by the action, and refreshes the list. Failures are shown in the panel.
+ */
 async function runAction(name: "cancel" | "retry" | "rollback") { if (!selected.value) return; actionPending.value = name; actionError.value = ""; try { const result = await action(selected.value.id, name); if (result.deployment) selectedId.value = result.deployment.id; await refresh() } catch (cause) { actionError.value = cause instanceof Error ? cause.message : "Deployment action failed" } finally { actionPending.value = "" } }
 let timer: ReturnType<typeof setInterval> | undefined
 onMounted(async () => { await refresh(); timer = setInterval(() => { if (!terminal.value) refresh() }, 3000) })

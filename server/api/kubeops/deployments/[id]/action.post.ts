@@ -5,6 +5,10 @@ function kubeopsConfig() {
   return { baseUrl, token }
 }
 
+/**
+ * Proxies a validated deployment action to KubeOps for the requested workspace.
+ * Missing IDs and unsupported actions return 400; KubeOps errors keep their status.
+ */
 export default defineEventHandler(async event => {
   const { baseUrl, token } = kubeopsConfig()
   const id = getRouterParam(event, "id")
