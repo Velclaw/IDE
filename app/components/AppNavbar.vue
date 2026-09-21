@@ -1,31 +1,14 @@
 <script setup lang="ts">
 import { startNewChat } from "~/composables/chat/navigation";
 </script>
-
 <template>
-  <UDashboardNavbar
-    class="pointer-events-none absolute inset-x-0 top-0 z-10 border-b-0 backdrop-blur sm:px-4 lg:backdrop-blur-none"
-    :ui="{ left: 'pointer-events-auto min-w-0', right: 'pointer-events-auto gap-1' }"
-  >
-    <template #left>
-      <slot name="title" />
-    </template>
-
+  <UDashboardNavbar class="border-b border-violet-500/10 bg-[#08070d]/95 backdrop-blur" :ui="{ left: 'min-w-0', right: 'gap-2' }">
+    <template #left><div class="hidden md:flex items-center gap-2"><UIcon name="i-lucide-terminal-square" class="size-4 text-violet-300" /><span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">Velclaw development workspace</span></div></template>
     <template #right>
-      <slot />
-
+      <UButton color="neutral" variant="outline" icon="i-lucide-search" label="Search" size="xs" class="hidden sm:inline-flex rounded-none font-mono text-[10px]" />
+      <UButton color="neutral" variant="ghost" icon="i-lucide-circle-plus" class="lg:hidden rounded-none" aria-label="New chat" @click="startNewChat()" />
+      <UColorModeButton class="rounded-none" />
       <UserMenu />
-
-      <UColorModeButton />
-
-      <UButton
-        color="neutral"
-        variant="ghost"
-        icon="i-lucide-circle-plus"
-        class="lg:hidden"
-        aria-label="New chat"
-        @click="startNewChat()"
-      />
     </template>
   </UDashboardNavbar>
 </template>
