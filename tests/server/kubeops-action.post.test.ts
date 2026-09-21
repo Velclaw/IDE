@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 
 type TestEvent = {
-  body?: { action?: string }
+  body?: { action?: string } | null
   headers?: Record<string, string>
   params?: { id?: string }
 }
@@ -88,6 +88,18 @@ describe("KubeOps deployment action endpoint", () => {
     await expect(handler({
       params: { id: "deployment-1" },
       body: { action },
+    })).rejects.toMatchObject<HttpError>({
+      statusCode: 400,
+      statusMessage: "Unsupported deployment action",
+    })
+
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it.each([undefined, null])("rejects a %s request body without contacting KubeOps", async body => {
+    await expect(handler({
+      params: { id: "deployment-1" },
+      body,
     })).rejects.toMatchObject<HttpError>({
       statusCode: 400,
       statusMessage: "Unsupported deployment action",

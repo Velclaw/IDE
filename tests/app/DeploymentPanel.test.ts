@@ -110,8 +110,8 @@ describe("DeploymentPanel", () => {
     }
   })
 
-  it("does not offer an action while a deployment is building", async () => {
-    data.value = { deployments: [deployment("building")] }
+  it.each(["building", "waiting_approval", "cancelled"] as const)("does not offer an action while a deployment is %s", async status => {
+    data.value = { deployments: [deployment(status)] }
     await render()
 
     expect(actionButton("Rollback")).toBeUndefined()
@@ -144,6 +144,27 @@ describe("DeploymentPanel", () => {
     expect(wrapper?.text()).toContain("rollback-deployment")
     const selectedRow = wrapper?.findAll("button").find(button => button.text().includes("rollback-deployment"))
     expect(selectedRow?.classes()).toContain("bg-violet-500/10")
+  })
+
+  it("rolls back the ready deployment selected from a multi-deployment list", async () => {
+    const failed = deployment("failed", "failed-deployment")
+    const ready = deployment("ready", "ready-deployment")
+    data.value = { deployments: [failed, ready] }
+    action.mockResolvedValue({ deployment: ready })
+    await render()
+
+    const readyRow = wrapper?.findAll("button").find(button => button.text().includes(ready.id))
+    await readyRow?.trigger("click")
+    await nextTick()
+
+    expect(actionButton("Rollback")).toBeDefined()
+    expect(actionButton("Retry")).toBeUndefined()
+
+    await actionButton("Rollback")?.trigger("click")
+    await flushPromises()
+
+    expect(action).toHaveBeenCalledOnce()
+    expect(action).toHaveBeenCalledWith(ready.id, "rollback")
   })
 
   it("disables the rollback control while the action is pending", async () => {
