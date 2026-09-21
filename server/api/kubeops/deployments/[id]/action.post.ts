@@ -7,7 +7,9 @@ function kubeopsConfig() {
 
 /**
  * Proxies a validated deployment action to KubeOps for the requested workspace.
- * Missing IDs and unsupported actions return 400; KubeOps errors keep their status.
+ * A missing or blank workspace header selects "default". Missing configuration
+ * throws 503; missing IDs and unsupported actions throw 400. Unsuccessful
+ * KubeOps responses preserve their status.
  */
 export default defineEventHandler(async event => {
   const { baseUrl, token } = kubeopsConfig()
