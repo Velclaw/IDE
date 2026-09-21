@@ -18,7 +18,8 @@ export function resumeOptionsFromThread(thread: ThreadRecord): ResumeOptions {
 
 /** Bind a thread to the session eve minted for it. */
 export async function persistThreadSession(threadId: string, sessionId: string) {
-  await $fetch(`/api/threads/${threadId}`, {
+  const api = useIdeApi();
+  await api(`/api/threads/${threadId}`, {
     method: "PATCH",
     body: { sessionId },
   });

@@ -11,10 +11,13 @@ const chatId = computed(() => route.params.id as string);
 // Fetched during the server render too, so the thread's durable session id is
 // known before the chat session binds to it.
 const requestFetch = useRequestFetch();
+const config = useRuntimeConfig();
 
 const { data, error, pending: resumePending } = await useAsyncData(
   () => `thread-${chatId.value}`,
-  () => requestFetch<{ thread: ThreadRecord }>(`/api/threads/${chatId.value}`),
+  () => requestFetch<{ thread: ThreadRecord }>(`/api/threads/${chatId.value}`, {
+    baseURL: config.app.baseURL,
+  }),
   { watch: [chatId] },
 );
 

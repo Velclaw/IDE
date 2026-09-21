@@ -5,11 +5,15 @@ export function useSite() {
 
   const site = appConfig.site;
   const origin = runtimeConfig.public.siteUrl || requestUrl.origin;
+  const baseURL = runtimeConfig.app.baseURL.replace(/\/$/, "");
 
   return {
     ...site,
     origin,
-    url: (path = "/") => new URL(path, origin).href,
+    url: (path = "/") => {
+      const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+      return new URL(`${baseURL}${normalizedPath}`, origin).href;
+    },
   };
 }
 
@@ -60,7 +64,7 @@ export function useSiteSeo(options?: {
           "@type": "WebApplication",
           "name": site.name,
           "description": site.description,
-          "url": site.origin,
+          "url": canonical,
           "image": ogImage,
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "Any",
