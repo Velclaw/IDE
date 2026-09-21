@@ -205,6 +205,22 @@ describe("DeploymentPanel", () => {
     expect(actionButton("Rollback")?.attributes("disabled")).toBeUndefined()
   })
 
+  it("shows an action failure without hiding the selected deployment error", async () => {
+    const current = {
+      ...deployment("ready"),
+      error: "Deployment health check failed",
+    }
+    data.value = { deployments: [current] }
+    action.mockRejectedValue(new Error("Rollback window has expired"))
+    await render()
+
+    await actionButton("Rollback")?.trigger("click")
+    await flushPromises()
+
+    expect(wrapper?.text()).toContain("Deployment health check failed")
+    expect(wrapper?.text()).toContain("Rollback window has expired")
+  })
+
   it("clears a previous rollback error when a later attempt succeeds", async () => {
     const current = deployment("ready")
     data.value = { deployments: [current] }

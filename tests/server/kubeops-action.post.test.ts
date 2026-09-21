@@ -84,7 +84,7 @@ describe("KubeOps deployment action endpoint", () => {
     }))
   })
 
-  it.each([undefined, "", "delete", "ROLLBACK"])("rejects unsupported action %j without contacting KubeOps", async action => {
+  it.each([undefined, "", "delete", "ROLLBACK", " rollback "])("rejects unsupported action %j without contacting KubeOps", async action => {
     await expect(handler({
       params: { id: "deployment-1" },
       body: { action },
