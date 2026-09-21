@@ -224,4 +224,35 @@ describe("DeploymentPanel", () => {
     expect(wrapper?.text()).not.toContain("Rollback temporarily unavailable")
     expect(refresh).toHaveBeenCalledTimes(2)
   })
+
+  it("refreshes safely when a successful rollback response omits a deployment", async () => {
+    const current = deployment("ready")
+    data.value = { deployments: [current] }
+    action.mockResolvedValue({})
+    await render()
+
+    await actionButton("Rollback")?.trigger("click")
+    await flushPromises()
+
+    expect(action).toHaveBeenCalledWith(current.id, "rollback")
+    expect(refresh).toHaveBeenCalledTimes(2)
+    expect(wrapper?.text()).toContain(current.id)
+    expect(wrapper?.text()).not.toContain("Deployment action failed")
+  })
+
+  it("shows rollback and deployment failures together", async () => {
+    const current = {
+      ...deployment("ready"),
+      error: "Deployment health check failed",
+    }
+    data.value = { deployments: [current] }
+    action.mockRejectedValue(new Error("Rollback window has expired"))
+    await render()
+
+    await actionButton("Rollback")?.trigger("click")
+    await flushPromises()
+
+    expect(wrapper?.text()).toContain("Deployment health check failed")
+    expect(wrapper?.text()).toContain("Rollback window has expired")
+  })
 })
