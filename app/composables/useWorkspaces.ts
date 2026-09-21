@@ -1,5 +1,9 @@
 export type VelclawWorkspace = {
-  id: string; name: string; repoUrl: string; defaultBranch: string; environment: string;
+  id: string;
+  name: string;
+  repoUrl: string;
+  defaultBranch: string;
+  environment: string;
 };
 
 export function useWorkspaces() {
