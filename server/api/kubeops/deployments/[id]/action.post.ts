@@ -5,6 +5,11 @@ function kubeopsConfig() {
   return { baseUrl, token }
 }
 
+/**
+ * Validates and proxies a deployment action to KubeOps. The workspace header
+ * defaults to `default`; missing configuration, invalid input, and upstream
+ * failures are returned as HTTP errors.
+ */
 export default defineEventHandler(async event => {
   const { baseUrl, token } = kubeopsConfig()
   const id = getRouterParam(event, "id")
