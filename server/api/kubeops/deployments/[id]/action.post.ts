@@ -5,26 +5,26 @@ function kubeopsConfig() {
   return { baseUrl, token }
 }
 
+/**
+ * Proxies a validated deployment action to KubeOps for the requested workspace.
+ * A missing or blank workspace header selects "default". Missing configuration
+ * throws 503; missing IDs and unsupported actions throw 400. Unsuccessful
+ * KubeOps responses preserve their status.
+ */
 export default defineEventHandler(async event => {
   const { baseUrl, token } = kubeopsConfig()
   const id = getRouterParam(event, "id")
   const input = await readBody<{ action?: string }>(event)
   const action = input?.action
   if (!id) throw createError({ statusCode: 400, statusMessage: "Deployment id is required" })
-  if (action !== "cancel" && action !== "retry") throw createError({ statusCode: 400, statusMessage: "Unsupported deployment action" })
+  if (action !== "cancel" && action !== "retry" && action !== "rollback") throw createError({ statusCode: 400, statusMessage: "Unsupported deployment action" })
 
   const workspaceId = getHeader(event, "x-kubeops-workspace")?.trim() || "default"
   const response = await fetch(`${baseUrl}/api/deployments/${encodeURIComponent(id)}/${action}`, {
     method: "POST",
-    headers: {
-      authorization: `Bearer ${token}`,
-      "x-kubeops-workspace": workspaceId,
-      accept: "application/json",
-    },
+    headers: { authorization: `Bearer ${token}`, "x-kubeops-workspace": workspaceId, accept: "application/json" },
   })
   const body = await response.json().catch(() => ({ error: "Invalid KubeOps response" }))
-  if (!response.ok) {
-    throw createError({ statusCode: response.status, statusMessage: body.error || "KubeOps action failed" })
-  }
+  if (!response.ok) throw createError({ statusCode: response.status, statusMessage: body.error || "KubeOps action failed" })
   return body
 })
